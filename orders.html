@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Orders</title>
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:#111827;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:#1f2937;
+padding:40px;
+border-radius:15px;
+width:450px;
+box-shadow:0 0 25px rgba(0,255,200,0.2);
+text-align:center;
+}
+
+ul{
+padding-left:20px;
+text-align:left;
+}
+
+li{
+margin:8px 0;
+}
+
+button{
+background:#00c896;
+padding:10px;
+width:100%;
+border:none;
+border-radius:8px;
+cursor:pointer;
+margin-top:10px;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px #00c896;
+}
+
+.clear{
+background:#ef4444;
+}
+
+.dispatch{
+background:#6366f1;
+}
+
+.message{
+margin-top:15px;
+font-weight:bold;
+color:#00ffcc;
+display:none;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Submitted Orders</h2>
+
+<ul id="ordersList"></ul>
+
+<div id="emptyMsg">No orders found.</div>
+
+<button class="dispatch" onclick="dispatchOrders()">Dispatch Orders</button>
+<button class="clear" onclick="clearOrders()">Clear Orders</button>
+<button onclick="location.href='dashboard.html'">Back to Dashboard</button>
+
+<div id="actionMsg" class="message"></div>
+
+</div>
+
+<script>
+function loadOrders(){
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+let list = document.getElementById("ordersList");
+let emptyMsg = document.getElementById("emptyMsg");
+
+list.innerHTML = "";
+
+if(orders.length === 0){
+emptyMsg.style.display = "block";
+}else{
+emptyMsg.style.display = "none";
+orders.forEach(function(order){
+let li = document.createElement("li");
+li.textContent = order + " - Submitted";
+list.appendChild(li);
+});
+}
+}
+
+function clearOrders(){
+localStorage.removeItem("orders");
+document.getElementById("actionMsg").innerText = "Orders cleared successfully.";
+document.getElementById("actionMsg").style.display = "block";
+loadOrders();
+}
+
+function dispatchOrders(){
+localStorage.removeItem("orders");
+document.getElementById("actionMsg").innerText = "Orders dispatched successfully.";
+document.getElementById("actionMsg").style.display = "block";
+loadOrders();
+}
+
+loadOrders();
+</script>
+
+</body>
+</html>

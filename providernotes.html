@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Provider Notes</title>
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:#111827;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:#1f2937;
+padding:40px;
+border-radius:15px;
+width:450px;
+box-shadow:0 0 25px rgba(0,255,200,0.2);
+}
+
+select, textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:8px;
+}
+
+button{
+background:#00c896;
+padding:10px;
+width:100%;
+border:none;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px #00c896;
+}
+
+.back{
+margin-top:10px;
+background:#374151;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Provider Notes</h2>
+
+<label>Allergies</label>
+<select>
+<option>None</option>
+<option>Peanuts</option>
+<option>Penicillin</option>
+</select>
+
+<label>Gender</label>
+<select>
+<option>Male</option>
+<option>Female</option>
+</select>
+
+<label>Medicines</label>
+<select>
+<option>Adderall</option>
+<option>Xanax 10mg</option>
+</select>
+
+<textarea rows="4" placeholder="Provider Notes"></textarea>
+
+<button onclick="recordNote()">Record</button>
+
+<div id="noteMsg" style="display:none; margin-top:15px; color:#00ffcc;">
+✔ Provider note saved successfully!
+</div>
+
+<button class="back" onclick="location.href='dashboard.html'">Back</button>
+
+<script>
+function recordNote(){
+document.getElementById("noteMsg").style.display = "block";
+}
+</script>
+
+</body>
+</html>

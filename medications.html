@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Medications</title>
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:#111827;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:#1f2937;
+padding:40px;
+border-radius:15px;
+width:400px;
+box-shadow:0 0 25px rgba(0,255,200,0.2);
+}
+
+select{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:8px;
+}
+
+button{
+background:#00c896;
+padding:10px;
+width:100%;
+border:none;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+margin-top:10px;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px #00c896;
+}
+
+.back{
+background:#374151;
+}
+
+.success{
+display:none;
+margin-top:15px;
+color:#00ffcc;
+font-weight:bold;
+text-align:center;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Medications</h2>
+
+<label>Select Medication</label>
+<select id="medName">
+<option>Adderall</option>
+<option>Xanax</option>
+</select>
+
+<label>Select MG</label>
+<select id="medMg">
+<option>5mg</option>
+<option>10mg</option>
+<option>20mg</option>
+</select>
+
+<button onclick="saveMedication()">Submit</button>
+
+<div id="medMsg" class="success">
+✔ Medication added to Orders!
+</div>
+
+<button class="back" onclick="location.href='dashboard.html'">Back</button>
+
+</div>
+
+<script>
+function saveMedication(){
+
+let med = document.getElementById("medName").value;
+let mg = document.getElementById("medMg").value;
+
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+
+orders.push(med + " " + mg);
+
+localStorage.setItem("orders", JSON.stringify(orders));
+
+document.getElementById("medMsg").style.display = "block";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Patient Registration</title>
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:#111827;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.container{
+background:#1f2937;
+padding:40px;
+border-radius:15px;
+width:400px;
+box-shadow:0 0 25px rgba(0,255,200,0.2);
+}
+
+input, select{
+width:100%;
+padding:10px;
+margin:10px 0;
+border:none;
+border-radius:8px;
+}
+
+button{
+background:#00c896;
+padding:10px;
+width:100%;
+border:none;
+border-radius:8px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+box-shadow:0 0 15px #00c896;
+}
+
+.back{
+margin-top:10px;
+background:#374151;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h2>Patient Registration</h2>
+
+<input type="text" placeholder="Full Name">
+<input type="number" placeholder="Age">
+<select>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+<input type="text" placeholder="Address">
+<input type="tel" placeholder="Phone">
+
+<button onclick="submitForm()">Submit</button>
+<div id="successMsg" style="display:none; margin-top:15px; color:#00ffcc;">
+✔ Registration submitted successfully!
+</div>
+<button class="back" onclick="location.href='dashboard.html'">Back</button>
+
+<script>
+function submitForm(){
+document.getElementById("successMsg").style.display = "block";
+}
+</script>
+
+</body>
+</html>

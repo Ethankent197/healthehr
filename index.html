@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>HealthEHR | Intelligent Healthcare Platform</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI', Arial, sans-serif;
+background:#f8fafc;
+color:#1e293b;
+}
+
+/* NAVBAR */
+.navbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 80px;
+background:white;
+box-shadow:0 2px 10px rgba(0,0,0,0.04);
+}
+
+.logo{
+font-size:22px;
+font-weight:600;
+}
+
+.logo span{
+color:#10b981;
+}
+
+.nav-btn{
+background:#10b981;
+color:white;
+padding:10px 24px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.nav-btn:hover{
+background:#059669;
+}
+
+/* HERO */
+.hero{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:100px 80px;
+gap:60px;
+background:white;
+}
+
+.hero-text{
+flex:1;
+}
+
+.hero-text h1{
+font-size:42px;
+line-height:1.2;
+margin-bottom:25px;
+}
+
+.hero-text p{
+font-size:17px;
+color:#475569;
+line-height:1.7;
+margin-bottom:35px;
+}
+
+.hero-image{
+flex:1;
+position:relative;
+height:420px;
+}
+
+/* SLIDESHOW */
+.slide{
+position:absolute;
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:14px;
+box-shadow:0 25px 60px rgba(0,0,0,0.08);
+opacity:0;
+transition:opacity 1.2s ease-in-out;
+}
+
+.slide.active{
+opacity:1;
+}
+
+/* SECTION */
+.section{
+padding:80px;
+text-align:center;
+}
+
+.section h2{
+font-size:30px;
+margin-bottom:20px;
+}
+
+.section p{
+max-width:850px;
+margin:0 auto;
+color:#475569;
+line-height:1.7;
+font-size:16px;
+}
+
+/* CONTACT */
+.contact{
+padding:80px;
+background:white;
+text-align:center;
+border-top:1px solid #e5e7eb;
+}
+
+.contact h2{
+margin-bottom:20px;
+}
+
+.contact p{
+margin:8px 0;
+color:#334155;
+}
+
+/* FOOTER */
+.footer{
+background:#0f172a;
+color:white;
+text-align:center;
+padding:25px;
+font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<div class="navbar">
+<div class="logo">
+🏥 Health<span>EHR</span>
+</div>
+
+<button class="nav-btn" onclick="location.href='dashboard.html'">
+Login / Enter Dashboard
+</button>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+
+<div class="hero-text">
+<h1>Modern Electronic Health Records Platform</h1>
+
+<p>
+HealthEHR delivers secure, intelligent, and efficient healthcare management 
+solutions for hospitals, clinics, and medical providers worldwide.
+Built for scalability, compliance, and performance.
+</p>
+
+<button class="nav-btn" onclick="location.href='dashboard.html'">
+Access System
+</button>
+</div>
+
+<div class="hero-image">
+
+<img class="slide active" src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1200&q=80">
+<img class="slide" src="https://images.unsplash.com/photo-1580281657521-8d0b9c5e75b1?auto=format&fit=crop&w=1200&q=80">
+<img class="slide" src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=80">
+
+</div>
+
+</div>
+
+<!-- MISSION -->
+<div class="section" style="background:#f1f5f9;">
+<h2>Our Mission</h2>
+<p>
+To streamline healthcare operations by providing secure digital infrastructure 
+that enhances patient care, simplifies workflows, and ensures data integrity.
+</p>
+</div>
+
+<!-- VISION -->
+<div class="section">
+<h2>Our Vision</h2>
+<p>
+To become a global leader in AI-integrated healthcare systems,
+empowering institutions with intelligent, connected, and future-ready EHR solutions.
+</p>
+</div>
+
+<!-- CONTACT -->
+<div class="contact">
+<h2>Contact Us</h2>
+<p><strong>Phone:</strong> +1 (800) 456-7890</p>
+<p><strong>Email:</strong> support@healthehr.com</p>
+<p><strong>Address:</strong> 250 Medical Plaza, New York, NY</p>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+© 2026 HealthEHR. All Rights Reserved.
+</div>
+
+<!-- SLIDESHOW SCRIPT -->
+<script>
+let slides = document.querySelectorAll(".slide");
+let current = 0;
+
+setInterval(function(){
+slides[current].classList.remove("active");
+current = (current + 1) % slides.length;
+slides[current].classList.add("active");
+}, 4000);
+</script>
+
+</body>
+</html>

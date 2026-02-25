@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>HealthEHR Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{
+margin:0;
+font-family:Segoe UI;
+background:#111827;
+color:white;
+}
+
+.topbar{
+background:#1f2937;
+padding:15px;
+font-size:18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.home-btn{
+background:#00c896;
+padding:8px 15px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.home-btn:hover{
+transform:scale(1.05);
+box-shadow:0 0 10px #00c896;
+}
+
+.container{
+display:flex;
+}
+
+.sidebar{
+width:220px;
+background:#0f172a;
+padding:20px;
+min-height:100vh;
+}
+
+.sidebar p{
+margin:15px 0;
+cursor:pointer;
+padding:8px;
+border-radius:6px;
+transition:0.3s;
+}
+
+.sidebar p:hover{
+background:#00c896;
+color:black;
+transform:translateX(5px);
+}
+
+.main{
+flex:1;
+padding:20px;
+}
+
+.card{
+background:#1f2937;
+padding:20px;
+border-radius:12px;
+margin-bottom:20px;
+box-shadow:0 0 20px rgba(0,255,200,0.1);
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+<span>HealthEHR Dashboard</span>
+<button class="home-btn" onclick="location.href='index.html'">Home</button>
+</div>
+
+<div class="container">
+
+<div class="sidebar">
+<p onclick="location.href='registration.html'">Registration</p>
+<p onclick="location.href='providernotes.html'">Provider Notes</p>
+<p onclick="location.href='medications.html'">Medications</p>
+<p onclick="location.href='orders.html'">Orders</p>
+</div>
+
+<div class="main">
+
+<div class="card">
+<h2>Revenue</h2>
+<canvas id="revenueChart"></canvas>
+</div>
+
+<div class="card">
+<h2>Accounts Receivable</h2>
+<canvas id="arChart"></canvas>
+</div>
+
+<div class="card">
+<h2>Patient Stats</h2>
+<canvas id="patientChart"></canvas>
+</div>
+
+</div>
+
+</div>
+
+<script>
+new Chart(document.getElementById('revenueChart'),{
+type:'bar',
+data:{
+labels:['Jan','Feb','Mar','Apr'],
+datasets:[{
+label:'Revenue',
+data:[12000,19000,30000,25000],
+backgroundColor:'#00c896'
+}]
+}
+});
+
+new Chart(document.getElementById('arChart'),{
+type:'line',
+data:{
+labels:['Jan','Feb','Mar','Apr'],
+datasets:[{
+label:'AR',
+data:[8000,6000,7000,5000],
+borderColor:'#00c896'
+}]
+}
+});
+
+new Chart(document.getElementById('patientChart'),{
+type:'doughnut',
+data:{
+labels:['New','Returning'],
+datasets:[{
+data:[300,700],
+backgroundColor:['#00c896','#6366f1']
+}]
+}
+});
+</script>
+
+</body>
+</html>
